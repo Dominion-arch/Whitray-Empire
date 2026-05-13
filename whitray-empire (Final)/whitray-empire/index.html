@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Whitray Empire – Luxury boutique for Men's Kaftan, Ladies Wear, Luxury Hair & Signature Perfume."/>
+  <title>Whitray Empire – Luxury Fashion & Lifestyle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/store.css"/>
+  <style>
+    /* Skeleton loaders */
+    .skeleton { background: linear-gradient(90deg, #f0ece9 25%, #e8e0db 50%, #f0ece9 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 3px; }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+    .product-skeleton { border: 1px solid var(--border); background: var(--card-bg); }
+    .product-skeleton-img  { aspect-ratio: 3/4; }
+    .product-skeleton-info { padding: 1rem 1.1rem 1.3rem; display: flex; flex-direction: column; gap: .5rem; }
+    .product-skeleton-line { height: .85rem; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo" aria-label="Whitray Empire Home">
+    <img src="images/logo.png" alt="Whitray Empire" onerror="this.style.display='none'"/>
+    Whitray Empire
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+
+    <!-- Currency Switcher -->
+    <div class="currency-switcher">
+      <button class="currency-btn" id="currencyBtn" aria-label="Change currency">
+        🇳🇬 <span class="cur-label">NGN</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <div class="currency-dropdown" id="currencyDropdown">
+        <button class="currency-option active" data-code="NGN"><span class="flag">🇳🇬</span> Nigerian Naira (₦)</button>
+        <button class="currency-option" data-code="USD"><span class="flag">🇺🇸</span> US Dollar ($)</button>
+        <button class="currency-option" data-code="GBP"><span class="flag">🇬🇧</span> British Pound (£)</button>
+        <button class="currency-option" data-code="EUR"><span class="flag">🇪🇺</span> Euro (€)</button>
+        <button class="currency-option" data-code="GHS"><span class="flag">🇬🇭</span> Ghana Cedi (₵)</button>
+      </div>
+    </div>
+
+    <!-- Account Button + Dropdown Panel -->
+    <div class="account-btn-wrap">
+      <button class="account-btn" id="accountBtn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <span class="acc-label">Sign In</span>
+      </button>
+      <div class="account-panel" id="accountPanel"></div>
+    </div>
+
+    <!-- Cart -->
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span id="cartBadge" class="cart-badge">0</span>
+    </button>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu">
+  <button class="close-btn" id="closeMenu" aria-label="Close menu">✕</button>
+  <a href="#hero"    class="mob-link">Home</a>
+  <a href="#shop"    class="mob-link">Shop</a>
+  <a href="#about"   class="mob-link">About</a>
+  <a href="#contact" class="mob-link">Contact</a>
+  <div class="mobile-menu-bottom">
+    <button class="account-btn"
+      onclick="document.getElementById('mobileMenu').classList.remove('open');document.body.style.overflow='';openAuthModal('login')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px">
+        <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+      Account
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CART SIDEBAR
+═══════════════════════════════════════ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h3>Shopping Bag</h3>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <strong id="cartTotal">₦0</strong>
+    </div>
+    <button class="btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+    <button class="btn-outline btn-full" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════
+     AUTH MODAL (Login / Register)
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="authModalOverlay">
+  <div class="auth-modal">
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Sign In</button>
+      <button class="auth-tab"        data-tab="register">Create Account</button>
+      <button class="modal-close" id="authClose" style="margin-left:auto;margin-right:.8rem;font-size:1.3rem">✕</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-body" id="loginForm">
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-sub">Sign in to view your orders and checkout faster.</p>
+      <div class="auth-error" id="loginError"></div>
+      <div class="form-group"><label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="ada@example.com" autocomplete="email"/>
+      </div>
+      <div class="form-group"><label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password"/>
+      </div>
+      <button class="btn-primary btn-full" id="doLoginBtn">Sign In</button>
+      <p class="auth-footer-text">
+        Don't have an account?
+        <button class="btn-link" onclick="switchAuthTab('register')">Create one</button>
+      </p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="auth-body" id="registerForm" style="display:none">
+      <h2 class="auth-title">Create account</h2>
+      <p class="auth-sub">Join Whitray Empire for faster checkout and order tracking.</p>
+      <div class="auth-error" id="registerError"></div>
+      <div class="form-group"><label>Full Name</label>
+        <input type="text" id="regName" placeholder="Ada Okonkwo" autocomplete="name"/>
+      </div>
+      <div class="form-group"><label>Email Address</label>
+        <input type="email" id="regEmail" placeholder="ada@example.com" autocomplete="email"/>
+      </div>
+      <div class="form-group"><label>Phone Number</label>
+        <input type="tel" id="regPhone" placeholder="+234 801 234 5678"/>
+      </div>
+      <div class="form-group"><label>Password</label>
+        <input type="password" id="regPassword" placeholder="Min. 6 characters" autocomplete="new-password"/>
+      </div>
+      <div class="form-group"><label>Confirm Password</label>
+        <input type="password" id="regConfirm" placeholder="Repeat password" autocomplete="new-password"/>
+      </div>
+      <button class="btn-primary btn-full" id="doRegisterBtn">Create Account</button>
+      <p class="auth-footer-text">
+        Already have an account?
+        <button class="btn-link" onclick="switchAuthTab('login')">Sign in</button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PRODUCT DETAIL MODAL
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="productModalOverlay">
+  <div class="product-modal">
+    <div class="modal-img"><img id="modalImg" src="" alt=""/></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <p class="modal-cat"  id="modalCat"></p>
+      <h2 class="modal-name" id="modalName"></h2>
+      <p class="modal-price" id="modalPrice"></p>
+      <p class="modal-desc"  id="modalDesc"></p>
+      <div class="modal-sizes" id="modalSizesWrap">
+        <label>Select Size</label>
+        <div class="size-options" id="modalSizes"></div>
+      </div>
+      <p class="modal-stock">Availability: <span id="modalStock">In Stock</span></p>
+      <button class="btn-primary" id="modalAddToCart">Add to Bag</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CHECKOUT MODAL
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="checkoutModalOverlay">
+  <div class="checkout-modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem">
+      <div>
+        <h2 class="checkout-title">Checkout</h2>
+        <p class="checkout-subtitle">Fill in your details to complete your order</p>
+      </div>
+      <button class="modal-close" id="checkoutClose">✕</button>
+    </div>
+
+    <div class="prefilled-notice" id="prefilledNotice" style="display:none">
+      ✓ Your details have been pre-filled from your account.
+    </div>
+
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text"  id="ckFirstName" placeholder="Ada"/></div>
+      <div class="form-group"><label>Last Name</label> <input type="text"  id="ckLastName"  placeholder="Okonkwo"/></div>
+    </div>
+    <div class="form-group"><label>Email Address</label><input type="email" id="ckEmail"   placeholder="ada@example.com"/></div>
+    <div class="form-group"><label>Phone Number</label> <input type="tel"   id="ckPhone"   placeholder="+234 801 234 5678"/></div>
+    <div class="form-group"><label>Delivery Address</label>
+      <textarea id="ckAddress" placeholder="House number, street, city, state"></textarea>
+    </div>
+
+    <div class="checkout-divider"></div>
+    <div class="checkout-summary" id="checkoutSummary"></div>
+    <div class="checkout-divider"></div>
+
+    <div class="form-group">
+      <label>Payment Method</label>
+      <div class="payment-options" id="paymentOptions">
+        <button class="pay-opt"          data-method="transfer">🏦 Transfer</button>
+        <button class="pay-opt"          data-method="cash">💵 Cash on Delivery</button>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary btn-full" id="placeOrderBtn">Place Order</button>
+      <p style="font-size:.78rem;color:var(--muted);text-align:center">
+        No account?
+        <button class="btn-link" style="font-size:.78rem" onclick="closeCheckout();openAuthModal('register')">Create one</button>
+        to track your orders.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ORDER SUCCESS MODAL
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="successModalOverlay">
+  <div class="success-modal">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <h2 class="success-title">Order Placed! 🎉</h2>
+    <p class="success-msg">Thank you for shopping with Whitray Empire. Your order has been received and we'll be in touch shortly.</p>
+    <div class="success-order-id" id="successOrderId">WE-000</div>
+    <div style="display:flex;flex-direction:column;gap:.7rem;width:100%;margin-top:.5rem">
+      <button class="btn-primary btn-full btn-wa" id="whatsappFollowUp">Confirm on WhatsApp</button>
+      <button class="btn-outline btn-full" onclick="closeSuccess()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PURCHASE HISTORY MODAL
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="historyModalOverlay">
+  <div class="history-modal">
+    <div class="history-header">
+      <h2 id="historyCustomerName">My Orders</h2>
+      <button class="modal-close" id="historyClose">✕</button>
+    </div>
+    <div class="history-body" id="historyBody">
+      <div style="text-align:center;padding:3rem;color:var(--muted)">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Luxury · Fashion · Lifestyle</p>
+    <div class="hero-line"></div>
+    <h1 class="hero-title">Dress Your<br><em>Empire.</em></h1>
+    <p class="hero-sub">Curated fashion for the bold — Men's Kaftans, Ladies Wear, Luxury Hair &amp; exquisite Perfume.</p>
+    <div class="hero-ctas">
+      <a href="#shop" class="btn-primary">Shop Collection ↓</a>
+      <a href="https://wa.me/+233279680772?text=Hello%20Whitray%20Empire!" target="_blank" rel="noopener" class="btn-outline">Chat on WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-right" aria-hidden="true">
+    <div class="hero-mosaic">
+      <div class="hero-mosaic-item">
+        <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&auto=format&fit=crop&q=75" alt="Elegant African fashion"/>
+      </div>
+      <div class="hero-mosaic-item">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&auto=format&fit=crop&q=75" alt="Luxury hair"/>
+      </div>
+      <div class="hero-mosaic-item">
+        <img src="images/perfume.jpg" alt="Luxury perfume"/>
+      </div>
+    </div>
+    <div class="hero-badge"><strong>4+</strong><span>Product Lines</span></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-inner">
+    <span>Men's Kaftan</span><span class="dot">✦</span>
+    <span>Ladies Wear</span><span class="dot">✦</span>
+    <span>Luxury Hair</span><span class="dot">✦</span>
+    <span>Signature Perfume</span><span class="dot">✦</span>
+    <span>Free Delivery</span><span class="dot">✦</span>
+    <span>WhatsApp Orders</span><span class="dot">✦</span>
+    <span>Men's Kaftan</span><span class="dot">✦</span>
+    <span>Ladies Wear</span><span class="dot">✦</span>
+    <span>Luxury Hair</span><span class="dot">✦</span>
+    <span>Signature Perfume</span><span class="dot">✦</span>
+    <span>Free Delivery</span><span class="dot">✦</span>
+    <span>WhatsApp Orders</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SHOP
+═══════════════════════════════════════ -->
+<section id="shop">
+  <div class="shop-header">
+    <p class="section-tag">Our Collections</p>
+    <h2 class="section-title">Shop the Empire</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="filter-tabs" id="filterTabs">
+    <button class="filter-tab active" data-cat="all">All Products</button>
+    <button class="filter-tab" data-cat="mens-kaftan">Men's Kaftan</button>
+    <button class="filter-tab" data-cat="ladies-wear">Ladies Wear</button>
+    <button class="filter-tab" data-cat="luxury-hair">Luxury Hair</button>
+    <button class="filter-tab" data-cat="perfume">Perfume</button>
+  </div>
+  <div class="shop-toolbar">
+    <p class="product-count" id="productCount">Loading products…</p>
+    <select class="sort-select" id="sortSelect">
+      <option value="default">Default Sorting</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════ -->
+<div id="about" class="about-strip reveal">
+  <div class="about-text">
+    <p class="section-tag">Our Story</p>
+    <h2 class="section-title">Built for the<br><em style="color:var(--blush);">Bold.</em></h2>
+    <div class="divider"></div>
+    <p class="section-desc">Whitray Empire was founded on the belief that luxury should feel personal. We curate fashion and lifestyle products that blend African heritage with contemporary elegance — because every customer deserves to feel like royalty.</p>
+    <a href="https://wa.me/+233279680772" target="_blank" rel="noopener"
+       class="btn-primary" style="align-self:flex-start;margin-top:.5rem">Order on WhatsApp</a>
+  </div>
+  <div class="about-stats">
+    <div class="stat-box"><div class="stat-num">500+</div><div class="stat-label">Happy Clients</div></div>
+    <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">Product Lines</div></div>
+    <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Authentic Quality</div></div>
+    <div class="stat-box"><div class="stat-num">Fast</div><div class="stat-label">Delivery</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CONTACT CTA
+═══════════════════════════════════════ -->
+<div id="contact" class="contact-cta reveal">
+  <div class="section-header">
+    <p class="section-tag">Get in Touch</p>
+    <h2 class="section-title">Ready to Shop<br>Your Empire?</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Place orders, ask questions, or request custom looks — we're just a message away.</p>
+    <a href="https://wa.me/+233279680772?text=Hello%20Whitray%20Empire!%20I'd%20like%20to%20place%20an%20order."
+       target="_blank" rel="noopener" class="btn-primary">Order on WhatsApp</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-nav">
+        <img src="images/logo.png" alt="Whitray Empire" onerror="this.style.display='none'"/>
+        Whitray Empire
+      </div>
+      <p>Luxury fashion &amp; lifestyle boutique delivering elegance to your doorstep.</p>
+      <div class="social-icons">
+        <a href="https://instagram.com/YOUR_HANDLE" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://facebook.com/YOUR_PAGE" aria-label="Facebook" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://wa.me/+233279680772" aria-label="WhatsApp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.535 5.857L.058 23.529a.5.5 0 0 0 .614.614l5.672-1.477A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.513-5.231-1.41l-.374-.217-3.892 1.014 1.014-3.892-.217-.374A9.958 9.958 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#shop" onclick="filterByCategory('mens-kaftan')">Men's Kaftan</a></li>
+        <li><a href="#shop" onclick="filterByCategory('ladies-wear')">Ladies Wear</a></li>
+        <li><a href="#shop" onclick="filterByCategory('luxury-hair')">Luxury Hair</a></li>
+        <li><a href="#shop" onclick="filterByCategory('perfume')">Perfume</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" onclick="openAuthModal('login')">My Account</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul>
+        <li><a href="https://wa.me/+233279680772" target="_blank" rel="noopener">WhatsApp: +233 27 968 0772</a></li>
+        <li><a href="mailto:empirewhitray@gmail.com">empirewhitray@gmail.com</a></li>
+        <li><span>Lagos, Nigeria</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Whitray Empire. All rights reserved.</span>
+    <span>Made with ♥ for the <a href="#hero">Empire</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- ── Supabase CDN ── -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<!-- ── Config (fill in your URL + key) ── -->
+<script src="js/supabase-config.js"></script>
+<!-- ── DB abstraction layer ── -->
+<script src="js/db.js"></script>
+<!-- ── Store logic ── -->
+<script src="js/store.js"></script>
+</body>
+</html>
